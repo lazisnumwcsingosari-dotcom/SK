@@ -1,0 +1,514 @@
+<!-- LEMBAR KERJA DOKUMEN LAZISNU MWC SINGOSARI (VERSI POSTINGAN BLOGSPOT) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+<style>
+  #lazisnu-post-app {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    border: 1px solid #dbe7e0;
+    border-top: 5px solid #006837;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    color: #1e293b;
+    box-shadow: 0 4px 18px rgba(0, 104, 55, 0.06);
+  }
+  #lazisnu-post-app * {
+    box-sizing: border-box;
+  }
+  .lz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #eef7f2;
+  }
+  .lz-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #006837;
+    margin: 0;
+  }
+  .lz-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin: 2px 0 0;
+  }
+  .lz-badge {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 50px;
+    border: 1px solid #fde68a;
+  }
+  .lz-dropzone {
+    border: 2px dashed #006837;
+    background: #f3faf6;
+    border-radius: 10px;
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-bottom: 18px;
+  }
+  .lz-dropzone:hover, .lz-dropzone.dragover {
+    background: #e3f4eb;
+    border-color: #004725;
+  }
+  .lz-dropzone strong {
+    display: block;
+    color: #006837;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .lz-dropzone span {
+    font-size: 12px;
+    color: #475569;
+  }
+  .lz-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+  .lz-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .lz-field input, .lz-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fff;
+  }
+  .lz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .lz-btn {
+    border: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .lz-btn-green {
+    background: #006837;
+    color: #fff;
+  }
+  .lz-btn-green:hover {
+    background: #004d28;
+  }
+  .lz-btn-gold {
+    background: #fdb813;
+    color: #000;
+  }
+  .lz-btn-outline {
+    background: #fff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .lz-preview-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background: #fff;
+  }
+  .lz-preview-bar {
+    background: #006837;
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lz-sheet-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #eef7f2;
+    border-bottom: 1px solid #dbe7e0;
+    overflow-x: auto;
+  }
+  .lz-sheet-tab {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 5px;
+    border: 1px solid #006837;
+    background: #fff;
+    color: #006837;
+    cursor: pointer;
+  }
+  .lz-sheet-tab.active {
+    background: #006837;
+    color: #fff;
+  }
+  .lz-preview-content {
+    min-height: 360px;
+    max-height: 560px;
+    overflow: auto;
+    padding: 16px;
+    background: #fafafa;
+  }
+  .lz-preview-content iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+  }
+  .lz-preview-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: #fff;
+  }
+  .lz-preview-content th, .lz-preview-content td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .lz-preview-content th {
+    background: #eef7f2;
+    color: #006837;
+    font-weight: 700;
+  }
+  .lz-doc-paper {
+    background: #fff;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+  .lz-table-wrap {
+    overflow-x: auto;
+  }
+  .lz-archive-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .lz-archive-table th {
+    background: #004d28;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+  }
+  .lz-archive-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+</style>
+
+<div id="lazisnu-post-app">
+  <div class="lz-header">
+    <div>
+      <h3 class="lz-title">Lembar Kerja Dokumen LAZISNU MWC Singosari</h3>
+      <p class="lz-sub">Input Otomatis &amp; Pratinjau Langsung File PDF, Word (.doc/.docx), dan Excel (.xlsx/.xls/.csv)</p>
+    </div>
+    <span class="lz-badge">Mode Postingan Blogger</span>
+  </div>
+
+  <!-- Area Unggah Otomatis -->
+  <div class="lz-dropzone" id="lzDropzone">
+    <strong>Klik atau Seret File Dokumen ke Sini</strong>
+    <span>Mendukung multi-file: PDF, Word (.doc, .docx), dan Excel (.xlsx, .xls, .csv)</span>
+    <input type="file" id="lzFileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv" style="display:none;" />
+  </div>
+
+  <!-- Form Metadata Otomatis -->
+  <div class="lz-form-grid">
+    <div class="lz-field">
+      <label>Judul Dokumen (Otomatis)</label>
+      <input type="text" id="lzDocTitle" placeholder="Terisi otomatis saat unggah..." />
+    </div>
+    <div class="lz-field">
+      <label>Kategori Program</label>
+      <select id="lzDocCat">
+        <option value="Koin NU Ranting">Koin NU Ranting</option>
+        <option value="Laporan Keuangan ZIS">Laporan Keuangan ZIS</option>
+        <option value="Pentasarufan Umat">Pentasarufan Umat</option>
+        <option value="Surat & Administrasi">Surat &amp; Administrasi</option>
+      </select>
+    </div>
+    <div class="lz-field">
+      <label>Tanggal Input</label>
+      <input type="date" id="lzDocDate" />
+    </div>
+    <div class="lz-field">
+      <label>Keterangan / Ranting</label>
+      <input type="text" id="lzDocNote" placeholder="Contoh: Ranting Ardimulyo" />
+    </div>
+  </div>
+
+  <div class="lz-actions">
+    <button type="button" class="lz-btn lz-btn-green" id="lzSaveMetaBtn">Perbarui Data Dokumen</button>
+    <button type="button" class="lz-btn lz-btn-gold" id="lzExportCsvBtn">Unduh Rekap Daftar (CSV)</button>
+    <button type="button" class="lz-btn lz-btn-outline" id="lzClearBtn">Bersihkan Sesi</button>
+  </div>
+
+  <!-- Panel Pratinjau Langsung -->
+  <div class="lz-preview-box">
+    <div class="lz-preview-bar">
+      <span id="lzPreviewLabel">Pratinjau Dokumen: Belum ada file dipilih</span>
+      <a id="lzDownloadActive" href="#" download style="display:none; background:#fdb813; color:#000; padding:4px 10px; border-radius:5px; text-decoration:none; font-size:11px;">Unduh File Ini</a>
+    </div>
+    <div class="lz-sheet-tabs" id="lzSheetTabs" style="display:none;"></div>
+    <div class="lz-preview-content" id="lzPreviewArea">
+      <div style="text-align:center; color:#64748b; padding:90px 20px;">
+        Silakan unggah file <strong>PDF, Word, atau Excel</strong> di atas untuk melihat pratinjau isi dokumen secara otomatis di halaman ini.
+      </div>
+    </div>
+  </div>
+
+  <!-- Daftar Dokumen Diunggah -->
+  <div class="lz-table-wrap">
+    <table class="lz-archive-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Judul Dokumen</th>
+          <th>Format</th>
+          <th>Kategori</th>
+          <th>Tanggal</th>
+          <th>Keterangan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="lzArchiveBody">
+        <tr>
+          <td colspan="7" style="text-align:center; color:#64748b; padding:16px;">Belum ada dokumen yang diunggah pada sesi ini.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function() {
+  const dropzone = document.getElementById('lzDropzone');
+  const fileInput = document.getElementById('lzFileInput');
+  const titleInput = document.getElementById('lzDocTitle');
+  const catInput = document.getElementById('lzDocCat');
+  const dateInput = document.getElementById('lzDocDate');
+  const noteInput = document.getElementById('lzDocNote');
+  const previewLabel = document.getElementById('lzPreviewLabel');
+  const previewArea = document.getElementById('lzPreviewArea');
+  const sheetTabs = document.getElementById('lzSheetTabs');
+  const downloadActive = document.getElementById('lzDownloadActive');
+  const archiveBody = document.getElementById('lzArchiveBody');
+
+  let docs = [];
+  let activeIndex = -1;
+
+  dateInput.value = new Date().toISOString().split('T')[0];
+
+  function detectCategory(name) {
+    const n = name.toLowerCase();
+    if (n.includes('koin')) return 'Koin NU Ranting';
+    if (n.includes('laporan') || n.includes('keuangan') || n.includes('kas') || n.includes('zakat')) return 'Laporan Keuangan ZIS';
+    if (n.includes('pentasarufan') || n.includes('santunan') || n.includes('bantuan')) return 'Pentasarufan Umat';
+    return 'Surat & Administrasi';
+  }
+
+  function cleanTitle(filename) {
+    return filename.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+  }
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFiles(e.target.files);
+  });
+
+  function handleFiles(fileList) {
+    Array.from(fileList).forEach((file) => {
+      const ext = file.name.split('.').pop().toLowerCase();
+      const autoTitle = cleanTitle(file.name);
+      const autoCat = detectCategory(file.name);
+      const url = URL.createObjectURL(file);
+
+      docs.push({
+        file: file,
+        name: file.name,
+        ext: ext,
+        title: autoTitle,
+        category: autoCat,
+        date: dateInput.value || new Date().toISOString().split('T')[0],
+        note: noteInput.value || '-',
+        url: url
+      });
+    });
+
+    renderTable();
+    selectDocument(docs.length - 1);
+    fileInput.value = '';
+  }
+
+  function renderTable() {
+    if (!docs.length) {
+      archiveBody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:16px;">Belum ada dokumen yang diunggah pada sesi ini.</td></tr>';
+      return;
+    }
+    archiveBody.innerHTML = docs.map((d, i) => `
+      <tr style="${i === activeIndex ? 'background:#eef7f2;' : ''}">
+        <td>${i + 1}</td>
+        <td><strong>${d.title}</strong></td>
+        <td><span style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${d.ext.toUpperCase()}</span></td>
+        <td>${d.category}</td>
+        <td>${d.date}</td>
+        <td>${d.note}</td>
+        <td>
+          <button type="button" class="lz-btn lz-btn-green" style="padding:4px 8px; font-size:11px;" onclick="window._lzPreview(${i})">Pratinjau</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function selectDocument(index) {
+    if (index < 0 || index >= docs.length) return;
+    activeIndex = index;
+    const doc = docs[index];
+
+    titleInput.value = doc.title;
+    catInput.value = doc.category;
+    dateInput.value = doc.date;
+    noteInput.value = doc.note === '-' ? '' : doc.note;
+
+    previewLabel.textContent = 'Pratinjau: ' + doc.title + ' (' + doc.ext.toUpperCase() + ')';
+    downloadActive.href = doc.url;
+    downloadActive.download = doc.name;
+    downloadActive.style.display = 'inline-block';
+    sheetTabs.style.display = 'none';
+    sheetTabs.innerHTML = '';
+    previewArea.innerHTML = '<div style="padding:30px; text-align:center; color:#64748b;">Memuat pratinjau dokumen...</div>';
+
+    renderTable();
+
+    if (doc.ext === 'pdf') {
+      previewArea.innerHTML = `<iframe src="${doc.url}#toolbar=1"></iframe>`;
+    } else if (['xlsx', 'xls', 'csv'].includes(doc.ext)) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          sheetTabs.style.display = 'flex';
+          sheetTabs.innerHTML = workbook.SheetNames.map((sName, idx) =>
+            `<button type="button" class="lz-sheet-tab ${idx === 0 ? 'active' : ''}" data-sheet="${sName}">${sName}</button>`
+          ).join('');
+
+          const showSheet = (sName) => {
+            const htmlTable = XLSX.utils.sheet_to_html(workbook.Sheets[sName]);
+            previewArea.innerHTML = htmlTable;
+          };
+
+          showSheet(workbook.SheetNames[0]);
+
+          sheetTabs.querySelectorAll('.lz-sheet-tab').forEach(btn => {
+            btn.addEventListener('click', function() {
+              sheetTabs.querySelectorAll('.lz-sheet-tab').forEach(b => b.classList.remove('active'));
+              this.classList.add('active');
+              showSheet(this.getAttribute('data-sheet'));
+            });
+          });
+        } catch (err) {
+          previewArea.innerHTML = '<div style="padding:20px; color:#b91c1c;">Gagal membaca file spreadsheet. Pastikan format file valid.</div>';
+        }
+      };
+      reader.readAsArrayBuffer(doc.file);
+    } else if (doc.ext === 'docx') {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        mammoth.convertToHtml({ arrayBuffer: e.target.result })
+          .then(result => {
+            previewArea.innerHTML = `<div class="lz-doc-paper">${result.value || '<p>Dokumen kosong.</p>'}</div>`;
+          })
+          .catch(() => {
+            previewArea.innerHTML = '<div style="padding:20px; color:#b91c1c;">Gagal merender file DOCX.</div>';
+          });
+      };
+      reader.readAsArrayBuffer(doc.file);
+    } else if (doc.ext === 'doc') {
+      previewArea.innerHTML = `
+        <div class="lz-doc-paper" style="text-align:center;">
+          <h4 style="color:#006837; margin-bottom:8px;">Format Word Lama (.DOC)</h4>
+          <p style="margin-bottom:14px;">Browser hanya dapat merender isi dokumen secara langsung untuk format <strong>.DOCX</strong>. Untuk file <strong>${doc.name}</strong>, silakan klik tombol unduh di pojok kanan atas panel pratinjau atau simpan ulang ke format .DOCX.</p>
+        </div>
+      `;
+    }
+  }
+
+  window._lzPreview = selectDocument;
+
+  document.getElementById('lzSaveMetaBtn').addEventListener('click', () => {
+    if (activeIndex < 0) return;
+    docs[activeIndex].title = titleInput.value.trim() || docs[activeIndex].title;
+    docs[activeIndex].category = catInput.value;
+    docs[activeIndex].date = dateInput.value;
+    docs[activeIndex].note = noteInput.value.trim() || '-';
+    previewLabel.textContent = 'Pratinjau: ' + docs[activeIndex].title + ' (' + docs[activeIndex].ext.toUpperCase() + ')';
+    renderTable();
+  });
+
+  document.getElementById('lzExportCsvBtn').addEventListener('click', () => {
+    if (!docs.length) return alert('Belum ada dokumen untuk diekspor.');
+    const rows = [['No', 'Judul Dokumen', 'Format', 'Kategori', 'Tanggal', 'Keterangan']];
+    docs.forEach((d, i) => rows.push([i + 1, `"${d.title}"`, d.ext.toUpperCase(), `"${d.category}"`, d.date, `"${d.note}"`]));
+    const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
+    const link = document.createElement('a');
+    link.setAttribute('href', encodeURI(csvContent));
+    link.setAttribute('download', 'rekap-dokumen-lazisnu-singosari.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  document.getElementById('lzClearBtn').addEventListener('click', () => {
+    docs.forEach(d => URL.revokeObjectURL(d.url));
+    docs = [];
+    activeIndex = -1;
+    titleInput.value = '';
+    noteInput.value = '';
+    previewLabel.textContent = 'Pratinjau Dokumen: Belum ada file dipilih';
+    downloadActive.style.display = 'none';
+    sheetTabs.style.display = 'none';
+    previewArea.innerHTML = '<div style="text-align:center; color:#64748b; padding:90px 20px;">Silakan unggah file <strong>PDF, Word, atau Excel</strong> di atas untuk melihat pratinjau isi dokumen secara otomatis di halaman ini.</div>';
+    renderTable();
+  });
+})();
+</script>
